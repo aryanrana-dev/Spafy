@@ -51,18 +51,12 @@ export const isSlotAvailable = async (
         return false;
     }
 
-    const now = new Date();
-
     const query = {
         salonId,
 
-        $or: [
-            { status: "confirmed" },
-            {
-                status: "payment_pending",
-                lockExpiration: { $gt: now }
-            }
-        ],
+        status: {
+            $in: ["payment_pending", "confirmed"]
+        },
 
         // Existing booking starts before requested booking ends
         startTime: {
